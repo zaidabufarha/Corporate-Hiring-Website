@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block head %}{% endblock %}
+{% block body %}
+
+<form method="POST">
+    <a class="homebutton" href="{{ url_for('home') }}"><i class="fa-regular fa-house"></i></a>
+
+    <div class="big-box">
+        <h1>Edit Opening</h1>
+
+        <div>
+            <div>
+                <label style="justify-content: center;" for="title" class="profileformsmalllabel">
+                    Position Title
+                </label>
+                <br>
+                <input type="text" id="title" name="title" class="profileformsmallinput" value="{{ job.job_title }}"
+                    required>
+            </div>
+        </div>
+
+        <div>
+            <label for="description" class="profileformbiglabel">Description and Benefits</label>
+            <br>
+            <textarea style="height: 4vw;" id="description" name="description" class="profileformbiginput"
+                required>{{ job.description }}</textarea>
+            <br>
+        </div>
+
+        <div>
+            <label for="requirements" class="profileformbiglabel">Requirements</label>
+            <br>
+            <textarea style="height: 4vw;" id="requirements" name="requirements" class="profileformbiginput"
+                required>{{ job.requirements }}</textarea>
+            <br>
+        </div>
+
+        <div>
+            <label for="income" class="profileformsmalllabel">Annual Income (USD)</label>
+            <br>
+            <input type="number" id="income" name="income" class="profileformsmallinput" value="{{ job.income }}"
+                required>
+        </div>
+
+        <div>
+            <button type="submit" style="margin-right: 4vw; margin-left: 0vw; margin-top: 2vw;">Save
+                Changes</button>
+        </div>
+    </div>
+</form>
+
+{% endblock %}

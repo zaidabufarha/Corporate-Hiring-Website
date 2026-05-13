@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block head %}{% endblock %}
+{% block body %}
+
+
+
+<div class="signup-box">
+
+    <h1>Sign Up</h1>
+
+    <form action="{{ url_for('signup') }}" method="POST" class="login-form">
+
+        <div class="input-group">
+            <label for="username">Username</label>
+            <br>
+            <input type="text" id="username" name="username" required>
+            <br>
+        </div>
+        <div class="input-group">
+            <label for="password">Password</label>
+            <br>
+            <input type="password" id="password" name="password" required>
+            <br>
+        </div>
+        <div class="input-group">
+            <label for="password2">Confirm password</label>
+            <br>
+            <input type="password" id="password2" name="password2" required>
+            <br>
+        </div>
+
+        <button type="submit" class="btn-primary">Sign Up</button>
+    </form>
+
+    <div class="signup-prompt" style=" margin-bottom:-33vw;">
+        <a href="{{ url_for('index') }}" class="signup-link" style="color:white;">Already have an
+            account? Log in</a>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+
+    if (urlParams.has('error')) {
+        const errorType = urlParams.get('error');
+        if (errorType === 'mismatch') {
+            alert("Passwords do not match!");
+        } else if (errorType === 'taken') {
+            alert("That username is already taken!");
+        } else if (errorType === 'login_fail') {
+            alert("Invalid username or password.");
+        }
+    } </script>
+{% endblock %}

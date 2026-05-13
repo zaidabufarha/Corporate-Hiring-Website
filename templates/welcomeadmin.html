@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block head %}{% endblock %}
+{% block body %}
+<div class="welcome-box">
+    <h1 style="font-size: 3.5vw; margin-bottom: 5vw;">Welcome, {{session.get('username')}}</h1>
+    <a class="button-link" href="{{ url_for('users', sort='newest') }}">Accounts</a>
+    <a class="button-link" href="{{ url_for('opening_list') }}">Openings</a>
+    <a class="button-link" href="{{ url_for('statistics') }}">Statistics</a>
+    <a class="button-link" href="{{ url_for('logout') }}">Log Out</a>
+
+</div>
+
+{% endblock %}

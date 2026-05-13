@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block head %}{% endblock %}
+{% block body %}
+<a class="homebutton" href="{{ url_for('home') }}"><i class="fa-regular fa-house"></i></a>
+
+<div class="big-box">
+    <h1>{{ job.job_title }}</h1>
+    <h3 class="heading">Posted {{ final_age }} {{time_units}}{{ 's' if final_age != 1 }} ago</h3>
+    <h3></h3>
+
+    <h3 class="heading">Description and benefits:</h3>
+    <h3>{{ job.description }}</h3>
+    <h3 class="heading">Requirements:</h3>
+    <h3>{{ job.requirements }}</h3>
+    <h3 class="heading" style="width: 30vw; margin-right: 50vw">Annual income: {{ job.income // 1000 }}K USD </h3>
+    <h3></h3>
+
+    <br>
+    <div style="justify-content: space-between; display: flex;">
+
+        {% if has_applied %}
+        <button class="small-button-link"
+            style="padding: 0.7vw; height: 3vw; background-color: grey; cursor: default; border: none;" disabled>
+            Applied
+        </button>
+        {% else %}
+        <form action="{{ url_for('apply', opening_id=job.id) }}" method="POST">
+            <button type="submit" class="small-button-link" style="padding: 0vw; height: 3vw;  border: none;">
+                Apply
+            </button>
+        </form>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}

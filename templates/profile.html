@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block head %}{% endblock %}
+{% block body %}
+
+<a class="homebutton" href="{{ url_for('home') }}"><i class="fa-regular fa-house"></i></a>
+
+<div class="big-box">
+    <h1>{{ applicant.name }}</h1>
+
+    <h3 class="heading">Background:</h3>
+    <h3>{{ applicant.background }}</h3>
+    # variable width so margin left #
+    <h3 class="heading" style="width: 30vw; margin-right: 0vw; margin-left: -50vw;">Experience ({{
+        applicant.years_of_experience }} years,
+        Age: {{
+        applicant.age }}):</h3>
+    <h3>{{ applicant.experience }}</h3>
+
+    <h3 class="heading">Certifications:</h3>
+    <h3>{{ applicant.certifications }}</h3>
+
+    <br>
+
+    <div style="margin-top: 3vw; display: flex; gap: 20px;">
+
+
+
+        {% if applicant.cvpath %}
+        <a href="{{ url_for('download_cv', id=applicant.id) }}" class="small-button-link"
+            style="padding: 0.7vw; height: 2vw; text-decoration: none; display: flex; align-items: center; justify-content: center;">
+            Download CV
+        </a>
+        {% endif %}
+        {% if not applicant.cvpath %}
+        <h3 style="align-self: center; color: red;">No CV uploaded</h3>
+        {% endif %}
+        <a href="{{ url_for('edit_profile') }}" class="small-button-link"
+            style="padding: 0.7vw; height: 2vw; text-decoration: none; display: flex; align-items: center; justify-content: center;">
+            Edit Profile
+        </a>
+    </div>
+</div>
+{% endblock %}

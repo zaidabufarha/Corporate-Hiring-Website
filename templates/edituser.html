@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block head %}{% endblock %}
+{% block body %}
+<a class="homebutton" href="{{ url_for('home') }}"><i class="fa-regular fa-house"></i></a>
+
+<form method="POST">
+    <div style="width: 62vw; margin-left: 19vw;" class="big-box">
+        <h1 style="margin-bottom: 5vw;">Edit User</h1>
+
+        <div>
+            <div>
+                <label for="name" class="profileformsmalllabel">Name</label>
+                <br>
+                <input type="text" id="name" name="name" class="profileformsmallinput" value="{{ user.name }}" required>
+            </div>
+            <div>
+                <label for="password" class="profileformsmalllabel">Password</label>
+                <br>
+                <input type="text" id="password" name="password" class="profileformsmallinput"
+                    value="{{ user.password }}" required>
+            </div>
+            <div>
+                <label for="confirm" class="profileformsmalllabel">Confirm password</label>
+                <br>
+                <input type="text" id="confirm" name="confirm" class="profileformsmallinput" value="{{ user.password }}"
+                    required>
+            </div>
+        </div>
+
+        <input type="hidden" id="role_input" name="role" value="{{ user.role }}">
+
+        <div class="roleswitch">
+            <button type="button" id="btn-hr" class="{{ 'active' if user.role == 'HR' else 'inactive' }}"
+                style="border-bottom-right-radius: 0vw; border-top-right-radius: 0vw;">HR</button>
+
+            <button type="button" id="btn-admin" class="{{ 'active' if user.role == 'Admin' else 'inactive' }}"
+                style="border-bottom-left-radius: 0vw; border-top-left-radius: 0vw;">Admin</button>
+        </div>
+
+        <button type="submit" style="margin: 5vw;">Save Changes</button>
+    </div>
+</form>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const btnHR = document.getElementById('btn-hr');
+        const btnAdmin = document.getElementById('btn-admin');
+        const roleInput = document.getElementById('role_input');
+
+        btnHR.addEventListener('click', function () {
+            btnHR.className = 'active';
+            btnAdmin.className = 'inactive';
+            roleInput.value = 'HR';
+        });
+
+        btnAdmin.addEventListener('click', function () {
+            btnAdmin.className = 'active';
+            btnHR.className = 'inactive';
+            roleInput.value = 'Admin';
+        });
+    });
+</script>
+{% endblock %}

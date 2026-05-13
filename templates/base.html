@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/cbb60b3857.js" crossorigin="anonymous"></script>
+
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+    <div class="page-container">
+
+        {% block body %} {% endblock %}
+    </div>
+    {% block scripts %}{% endblock %}
+
+</body>
+
+</html>

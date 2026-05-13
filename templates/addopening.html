@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block head %}{% endblock %}
+{% block body %}
+
+<form method="POST">
+    <div class="page-container">
+        <a class="homebutton" href="{{ url_for('home') }}"><i class="fa-regular fa-house"></i></a>
+
+        <div class="big-box">
+            <h1>Add Opening</h1>
+
+            <div>
+                <div>
+                    <label for="title" class="profileformsmalllabel">Position Title</label>
+                    <br>
+                    <input type="text" id="title" name="title" class="profileformsmallinput" required>
+                </div>
+            </div>
+
+            <div>
+                <label for="description" class="profileformbiglabel">Description and Benefits</label>
+                <br>
+                <textarea style="height: 4vw;" id="description" name="description" class="profileformbiginput"
+                    required></textarea>
+                <br>
+            </div>
+
+            <div>
+                <label for="requirements" class="profileformbiglabel">Requirements</label>
+                <br>
+                <textarea style="height: 4vw;" id="requirements" name="requirements" class="profileformbiginput"
+                    required></textarea>
+                <br>
+            </div>
+
+            <div>
+                <label for="income" class="profileformsmalllabel">Annual Income (USD)</label>
+                <br>
+                <input type="number" id="income" name="income" class="profileformsmallinput" required>
+            </div>
+
+            <div>
+                <button type="submit" style="margin-right: 4vw; margin-left: 0vw; margin-top: 2vw;">Add</button>
+            </div>
+        </div>
+    </div>
+</form>
+
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block head %}{% endblock %}
+{% block body %}
+<a class="homebutton" href="{{ url_for('home') }}"><i class="fa-regular fa-house"></i></a>
+
+<div class="welcome-box">
+    <h1>Users</h1>
+    <div class="top-button-container">
+        <a href="{{ url_for('add_user') }}" class="small-button-link" style="padding-bottom: 0;">Add User</a>
+
+        <div class="sort-dropdown">
+            <button id="sort-trigger" class="button-link" style="font-size: 2vw; margin: 1vw; height: 4vw;">
+                Sort by: {{ current_sort.capitalize() }}
+            </button>
+            <div class="sort-menu hidden">
+                <a href="{{ url_for('users', sort='name') }}" class="sort-option">Sort by: Name (A-Z)</a>
+                <a href="{{ url_for('users', sort='role') }}" class="sort-option">Sort by: Role</a>
+                <a href="{{ url_for('users', sort='newest') }}" class="sort-option">Sort by: Newest</a>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="scroll-list-container">
+        <ul>
+            {% for person in employees %}
+            <li class="list-row">
+                <div class="job-text">
+                    <div class="user-name">{{ person.name }}</div>
+                    <div class="user-role">{{ person.role }}</div>
+                </div>
+                <div class="button-group">
+                    <a href="{{ url_for('edit_user', id=person.id) }}" style="text-decoration: none;">
+                        <button><i class="fa-regular fa-pen-to-square"></i></button>
+                    </a>
+
+                    {% if person.id == session['user_id'] %}
+                    <a href="{{ url_for('delete_user', category='employee', id=person.id) }}"
+                        onclick="return confirm('Delete your own account and log out?');"
+                        style="text-decoration: none;">
+                        <button><i class="fa-solid fa-trash-can"></i></button>
+                    </a>
+                    {% else %}
+                    <a href="{{ url_for('delete_user', category='employee', id=person.id) }}"
+                        onclick="return confirm('Delete this employee?');" style="text-decoration: none;">
+                        <button><i class="fa-solid fa-trash-can"></i></button>
+                    </a>
+                    {% endif %}
+                </div>
+            </li>
+            {% endfor %}
+
+            {% for person in applicants %}
+            <li class="list-row">
+                <div class="job-text">
+                    <div class="user-name">{{ person.name }}</div>
+                    <div class="user-role">Applicant</div>
+                </div>
+                <div class="button-group">
+                    <a href="{{ url_for('applicantinfo', id=person.id) }}" style="text-decoration: none;">
+                        <button><i class="fa-regular fa-eye"></i></button>
+                    </a>
+                    <a href="{{ url_for('delete_user', category='applicant', id=person.id) }}"
+                        onclick="return confirm('Delete this applicant?');" style="text-decoration: none;">
+                        <button><i class="fa-solid fa-trash-can"></i></button>
+                    </a>
+                </div>
+            </li>
+            {% endfor %}
+
+
+        </ul>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const sortButton = document.getElementById('sort-trigger');
+        const sortMenu = document.querySelector('.sort-menu');
+
+        if (sortButton && sortMenu) {
+            sortButton.addEventListener('click', function () {
+                sortMenu.classList.toggle('hidden');
+            });
+        }
+    });
+</script>
+{% endblock %}

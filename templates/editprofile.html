@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block head %}{% endblock %}
+{% block body %}
+<a class="homebutton" href="{{ url_for('home') }}"><i class="fa-regular fa-house"></i></a>
+
+<div class="big-box">
+    <h1>Edit Profile</h1>
+    <form action="{{ url_for('edit_profile') }}" method="POST" enctype="multipart/form-data">
+        <div style="display: flex; justify-content: space-between;">
+            <div>
+                <label for="name" class="profileformsmalllabel">Name</label><br>
+                <input type="text" id="name" name="name" class="profileformsmallinput" value="{{ applicant.name }}">
+            </div>
+            <div>
+                <label for="age" class="profileformsmalllabel">Age</label><br>
+                <input type="number" id="age" name="age" class="profileformsmallinput" value="{{ applicant.age }}">
+            </div>
+            <div>
+                <label for="years" class="profileformsmalllabel">Years of experience</label><br>
+                <input type="number" id="years" name="years" class="profileformsmallinput"
+                    value="{{ applicant.years_of_experience}}">
+            </div>
+        </div>
+
+        <div>
+            <label for="bg" class="profileformbiglabel">Background</label><br>
+            <textarea id="bg" name="bg" class="profileformbiginput">{{ applicant.background }}</textarea>
+        </div>
+        <div>
+            <label for="xp" class="profileformbiglabel">Experience</label><br>
+            <textarea id="xp" name="xp" class="profileformbiginput">{{ applicant.experience }}</textarea>
+        </div>
+        <div>
+            <label for="cert" class="profileformbiglabel">Certifications</label><br>
+            <textarea id="cert" name="cert" class="profileformbiginput"> {{ applicant.certifications }}</textarea>
+        </div>
+
+        <br>
+
+        <div style="display: flex; gap: 4vw; justify-content: center;">
+
+            <label class="small-button-link"
+                style=" margin: 0vw; height: 2vw; font-size: 1vw; padding: 0.5vw; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                Upload CV (PDF)
+                <input type="file" name="cv_file" accept=".pdf" style="display: none;">
+            </label>
+
+            <button type="submit" class="small-button-link"
+                style="margin: 0vw; height: 3vw; font-size: 1vw; padding: 0.5vw; border: none; cursor: pointer;">
+                Submit Profile
+            </button>
+
+        </div>
+    </form>
+</div>
+{% endblock %}

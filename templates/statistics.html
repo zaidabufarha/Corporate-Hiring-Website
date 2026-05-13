@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block head %}{% endblock %}
+{% block body %}
+<a class="homebutton" href="{{ url_for('home') }}"><i class="fa-regular fa-house"></i></a>
+<div class="big-box">
+    <h1 style="margin-bottom: 2vw;">Statistics</h1>
+    <!-- grid is good when there's two rows i need to keep aligned. flex messes up alignment when one side has more text -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; row-gap: 1vw; width: 84vw;">
+
+        <h2 style="text-align: left;">Current openings: {{ total_openings }}</h2>
+        <h2 style="text-align: right;">Current applications: {{ total_applications }}</h2>
+
+        <h2 style="text-align: left;">Employee count (Admin/HR): {{ total_employees }} ({{ total_admins }}/{{ total_hr
+            }})</h2>
+        <h2 style="text-align: right;">Applicant count: {{ total_applicants }}</h2>
+        <h2 style="text-align: left;">Avg applications per opening: {{ average_applications_per_opening }}</h2>
+        <h2 style="text-align: right;">Avg applications per applicant: {{ average_applications_per_applicant }}</h2>
+
+        <h2 style="text-align: left;">Average applicant age: {{ average_age }}</h2>
+        <h2 style="text-align: right;">Average years of experience: {{ average_experience }}</h2>
+
+        <h2 style="text-align: left;">Most popular opening: {{ most_popular_opening }}</h2>
+        <h2 style="text-align: right;">Least popular opening: {{ least_popular_opening }}</h2>
+
+        <h2 style="text-align: left;">Average opening salary: {{ average_salary // 1000 }}K USD annually</h2>
+        <h2 style="text-align: right;">Applications in the last 24 hours: {{ applications_last_24h }}</h2>
+    </div>
+    <div> <a href="{{ url_for('download_report')}}" class="small-button-link"
+            style="padding: 1vw; height: 2vw; width: 20vw; margin-top: 3vw; text-decoration: none; display: flex; align-items: center; justify-content: center;">
+            Download Detailed Report
+        </a></div>
+
+
+    {% endblock %}

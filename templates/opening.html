@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block head %}{% endblock %}
+{% block body %}
+<a class="homebutton" href="{{ url_for('home') }}"><i class="fa-regular fa-house"></i></a>
+
+<div class="big-box">
+    <h1>{{ job.job_title }}</h1>
+    <h3 class="heading">Posted {{ final_age }} {{time_units}}{{ 's' if final_age != 1 }} ago</h3>
+    <h3></h3>
+
+    <h3 class="heading">Description and benefits:</h3>
+    <h3>{{ job.description }}</h3>
+    <h3 class="heading">Requirements:</h3>
+    <h3>{{ job.requirements }}</h3>
+    <h3 class="heading" style="width: 30vw; margin-right: 50vw">Annual income: {{ job.income // 1000 }}K USD </h3>
+    <h3></h3>
+
+
+    <br>
+    <div style="justify-content: space-between; display: flex; width: 45vw;">
+
+        <a href="{{ url_for('applicant_list', job_id=job.id) }}" class="small-button-link"
+            style="padding: 0.7vw; height: 2vw;">Applicant List</a>
+        <a href="{{ url_for('edit_opening', id=job.id) }}" class="small-button-link"
+            style="padding: 0.7vw; height: 2vw;">Edit</a>
+        <a href="{{ url_for('delete_opening', id=job.id) }}" onclick="return confirm('Delete opening?');"
+            class="small-button-link" style="padding: 0.7vw; height: 2vw;">Delete</a>
+
+
+    </div>
+
+
+</div>
+
+{% endblock %}

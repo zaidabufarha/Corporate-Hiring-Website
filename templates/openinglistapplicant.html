@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block head %}{% endblock %}
+{% block body %}
+
+<a class="homebutton" href="{{ url_for('home') }}"><i class="fa-regular fa-house"></i></a>
+
+<div class="welcome-box">
+    <h1>Opening List</h1>
+
+    <div class="top-button-container">
+        <a href="{{ url_for('add_opening') }}">
+            <button class="small-button-link">Add Opening</button>
+        </a>
+
+        <div class="sort-dropdown">
+            <button id="sort-trigger" class="button-link" style="font-size: 2vw; margin: 1vw; height: 4vw;">
+                Sort by: {{ current_sort.capitalize() }}
+            </button>
+
+            <div class="sort-menu hidden">
+                <a href="{{ url_for('opening_list_applicant', sort='name') }}" class="sort-option">Title (A-Z)</a>
+                <a href="{{ url_for('opening_list_applicant', sort='income') }}" class="sort-option">Salary
+                    (High-Low)</a>
+                <a href="{{ url_for('opening_list_applicant', sort='newest') }}" class="sort-option">Date Added
+                    (Newest)</a>
+                <a href="{{ url_for('opening_list_applicant', sort='oldest') }}" class="sort-option">Date Added
+                    (Oldest)</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-list-container">
+        <ul>
+            {% for job in openings %}
+            <li class="list-row">
+                <a href="{{ url_for('opening_applicant', id=job.id) }}" class="opening-link"
+                    style="text-decoration: none; color: black; width: 39vw;">
+                    <div class="job-text">
+                        <div class="job-title">{{ job.job_title }}</div>
+                        <div class="job-salary">{{ job.income // 1000 }}K USD annually</div>
+                    </div>
+                </a>
+
+
+            </li>
+            {% else %}
+            <li class="list-row">
+                <div class="job-text">No job openings found.</div>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const sortButton = document.getElementById('sort-trigger');
+        const sortMenu = document.querySelector('.sort-menu');
+
+        if (sortButton && sortMenu) {
+            sortButton.addEventListener('click', function () {
+                sortMenu.classList.toggle('hidden');
+            });
+        }
+    });
+</script>
+{% endblock %}

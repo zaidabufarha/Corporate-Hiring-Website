@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block head %}{% endblock %}
+{% block body %}
+<a class="homebutton" href="{{ url_for('home') }}"><i class="fa-regular fa-house"></i></a>
+
+<form method="POST" action="{{ url_for('add_user') }}">
+    <div style="width: 62vw; margin-left: 19vw;" class="big-box">
+        <h1 style="margin-bottom: 5vw;">Add User</h1>
+
+        <div>
+            <div>
+                <label for="name" class="profileformsmalllabel">Name</label>
+                <br>
+                <input type="text" id="name" name="name" class="profileformsmallinput" required>
+            </div>
+            <div>
+                <label for="password" class="profileformsmalllabel">Password</label>
+                <br>
+                <input type="password" id="password" name="password" class="profileformsmallinput" required>
+            </div>
+            <div>
+                <label for="confirm" class="profileformsmalllabel">Confirm password</label>
+                <br>
+                <input type="password" id="confirm" name="confirm" class="profileformsmallinput" required>
+            </div>
+        </div>
+
+        <input type="hidden" id="role_input" name="role" value="Admin">
+
+        <div class="roleswitch">
+            <button type="button" class="inactive" id="btn-hr"
+                style="border-bottom-right-radius: 0vw; border-top-right-radius: 0vw;">HR</button>
+
+            <button type="button" class="active" id="btn-admin"
+                style="border-bottom-left-radius: 0vw; border-top-left-radius: 0vw;">Admin</button>
+        </div>
+
+        <button type="submit" style="margin: 5vw;">Add</button>
+    </div>
+</form>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const btnHR = document.getElementById('btn-hr');
+        const btnAdmin = document.getElementById('btn-admin');
+        const roleInput = document.getElementById('role_input');
+
+        //HR
+        btnHR.addEventListener('click', function () {
+
+            btnHR.className = 'active';
+            btnAdmin.className = 'inactive';
+
+            roleInput.value = 'HR';
+        });
+
+        //Admin
+        btnAdmin.addEventListener('click', function () {
+
+            btnAdmin.className = 'active';
+            btnHR.className = 'inactive';
+
+            roleInput.value = 'Admin';
+        });
+    });
+</script>
+{% endblock %}
